@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Style Battle: Allahrkha vs Awesh</title>
+  <style>
+    body {
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    h1 {
+      color: white;
+      font-size: 2.5rem;
+      text-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+    }
+
+    img {
+      width: 300px;
+      border-radius: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+      margin-top: 20px;
+    }
+
+    .buttons {
+      margin-top: 30px;
+    }
+
+    button {
+      padding: 15px 40px;
+      margin: 10px;
+      border: none;
+      border-radius: 30px;
+      font-size: 1.2rem;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    #allahrkhaBtn {
+      background-color: #ff4b5c;
+      color: white;
+    }
+
+    #aweshBtn {
+      background-color: white;
+      color: #ff4b5c;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+    }
+
+    .message {
+      display: none;
+      color: white;
+      font-size: 2rem;
+      margin-top: 20px;
+      animation: pop 0.5s ease;
+    }
+
+    @keyframes pop {
+      0% { transform: scale(0.5); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Who is handsome?</h1>
+  <img src="your-photo.jpg" alt="Allahrkha and Awesh">
+  
+  <div class="buttons">
+    <button id="allahrkhaBtn">Vote Allahrkha 🕶️</button>
+    <button id="aweshBtn">Vote Awesh 😏</button>
+  </div>
+
+  <div class="message" id="message">🔥 Allahrkha takes the crown! 👑</div>
+
+  <canvas id="confetti"></canvas>
+
+  <audio id="celebrationSound" src="https://www.fesliyanstudios.com/play-mp3/387" preload="auto"></audio>
+
+  <script>
+    const aweshBtn = document.getElementById('aweshBtn');
+    const allahrkhaBtn = document.getElementById('allahrkhaBtn');
+    const message = document.getElementById('message');
+    const confettiCanvas = document.getElementById('confetti');
+    const celebrationSound = document.getElementById('celebrationSound');
+
+    const responses = [
+      "Think again 😏",
+  "Bhul gya bhai ko",
+  "Gaddar jeeshan",
+  "C'mon 😅",
+  "gaddari karli jeeshan 😅",
+      "Really?",
+  "gaddari karli ibrahim 😅 ",
+      "You sure about that?",
+ " gaddari karli faizan😅",
+     
+       "jeeshan galchoda",
+  "gaddari karli jeeshan",
+      "Try one more time!"
+    ];
+    let clickCount = 0;
+
+    aweshBtn.addEventListener('click', () => {
+      aweshBtn.textContent = responses[clickCount % responses.length];
+      clickCount++;
+    });
+
+    allahrkhaBtn.addEventListener('click', () => {
+      message.style.display = 'block';
+      allahrkhaBtn.style.display = 'none';
+      aweshBtn.style.display = 'none';
+      startConfetti();
+      celebrationSound.play();
+    });
+
+    // Confetti Animation
+    const ctx = confettiCanvas.getContext('2d');
+    const confetti = Array.from({length: 150}, () => ({
+      x: Math.random() * window.innerWidth,
+      y: Math.random() * window.innerHeight - window.innerHeight,
+      r: Math.random() * 6 + 4,
+      d: Math.random() * 0.5 + 0.5,
+      color: `hsl(${Math.random() * 360}, 100%, 60%)`
+    }));
+
+    function drawConfetti() {
+      ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      confetti.forEach(c => {
+        ctx.beginPath();
+        ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
+        ctx.fillStyle = c.color;
+        ctx.fill();
+      });
+      updateConfetti();
+      requestAnimationFrame(drawConfetti);
+    }
+
+    function updateConfetti() {
+      confetti.forEach(c => {
+        c.y += c.d * 4;
+        if (c.y > window.innerHeight) {
+          c.y = -10;
+          c.x = Math.random() * window.innerWidth;
+        }
+      });
+    }
+
+    function startConfetti() {
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+      drawConfetti();
+    }
+  </script>
+</body>
+</html>
